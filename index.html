@@ -162,3 +162,339 @@
             width: 100%;
             height: 2px;
             background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s var(--ease-expo);
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hero {
+            padding: 6.5rem 0 4.5rem;
+            text-align: center;
+            animation: fadeUp 0.75s var(--ease-expo) both;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6.5vw, 5rem);
+            font-weight: 850;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            margin-bottom: 1.4rem;
+            background: linear-gradient(125deg, #ffffff 25%, var(--neon-cyan) 65%, var(--neon-magenta) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 0.95rem 2.1rem;
+            border-radius: 8px;
+            border: none;
+            background: var(--neon-cyan);
+            color: var(--bg-void);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 24px rgba(0, 243, 255, 0.4);
+            transition: transform 0.3s var(--ease-expo), box-shadow 0.3s var(--ease-expo);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 38px rgba(0, 243, 255, 0.75), 0 0 12px rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
+        .btn-ghost {
+            padding: 0.95rem 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 0, 85, 0.45);
+            background: rgba(255, 0, 85, 0.08);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease-expo), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 0, 85, 0.18);
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 24px rgba(255, 0, 85, 0.35);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.75rem;
+            padding: 2rem 0 6rem;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2.1rem;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.35s var(--ease-expo), border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.65s var(--ease-expo);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 243, 255, 0.38);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 243, 255, 0.12);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--neon-magenta);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.65rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translate3d(0, 24px, 0);
+        }
+
+        .reveal-item.shown {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes driftOrb {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            100% {
+                transform: translate3d(5vw, 4vh, 0) scale(1.12);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.45;
+                transform: scale(0.82);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orb, .pulse-node, .hero {
+                animation: none;
+            }
+            #spotlight {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-layer">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-magenta"></div>
+        <div class="orb orb-violet"></div>
+    </div>
+    <div class="grid-bg"></div>
+    <div id="spotlight"></div>
+
+    <div class="wrap">
+        <header>
+            <div class="logo">
+                <span class="pulse-node"></span>
+                <span>SYNTH // WAVE</span>
+            </div>
+            <nav>
+                <a href="#features">Motion</a>
+                <a href="#cards">Modules</a>
+            </nav>
+        </header>
+
+        <section class="hero" id="features">
+            <h1>Fluid Neon Motion.</h1>
+            <p>Built with GPU-composited transforms, damped cursor physics, and zero layout thrashing for silky frame pacing.</p>
+            <div class="actions">
+                <button class="btn-primary" id="pulse-btn">Pulse Neon</button>
+                <button class="btn-ghost" id="shift-btn">Shift Palette</button>
+            </div>
+        </section>
+
+        <section class="cards" id="cards">
+            <article class="card reveal-item" data-tilt>
+                <span class="tag">01 // Compositor</span>
+                <h3>Transform &amp; Opacity Only</h3>
+                <p>Keyframes and transitions stick to GPU-composited layers so animations stay smooth even under heavy DOM load.</p>
+            </article>
+
+            <article class="card reveal-item" data-tilt style="transition-delay: 80ms;">
+                <span class="tag">02 // Physics</span>
+                <h3>Damped Cursor Spotlight</h3>
+                <p>Linear interpolation inside requestAnimationFrame glides the glow behind your pointer without jitter.</p>
+            </article>
+
+            <article class="card reveal-item" data-tilt style="transition-delay: 160ms;">
+                <span class="tag">03 // Depth</span>
+                <h3>3D Perspective Tilt</h3>
+                <p>Pointer coordinates map to subtle rotateX and rotateY angles with hardware-accelerated perspective.</p>
+            </article>
+        </section>
+    </div>
+
+    <script>
+        (() => {
+            // 1. Damped spotlight via requestAnimationFrame
+            const spotlight = document.getElementById('spotlight');
+            let targetX = window.innerWidth * 0.5;
+            let targetY = window.innerHeight * 0.35;
+            let currentX = targetX;
+            let currentY = targetY;
+
+            window.addEventListener('pointermove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+            }, { passive: true });
+
+            function tickSpotlight() {
+                currentX += (targetX - currentX) * 0.12;
+                currentY += (targetY - currentY) * 0.12;
+                if (spotlight) {
+                    spotlight.style.transform = `translate3d(${currentX - 210}px, ${currentY - 210}px, 0)`;
+                }
+                requestAnimationFrame(tickSpotlight);
+            }
+            requestAnimationFrame(tickSpotlight);
+
+            // 2. Scroll reveal with guaranteed fallback
+            const items = document.querySelectorAll('.reveal-item');
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('shown');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+
+                items.forEach((el) => io.observe(el));
+                setTimeout(() => items.forEach((el) => el.classList.add('shown')), 1000);
+            } else {
+                items.forEach((el) => el.classList.add('shown'));
+            }
+
+            // 3. 3D tilt cards
+            document.querySelectorAll('[data-tilt]').forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg) translate3d(0, -4px, 0)`;
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)';
+                });
+            });
+
+            // 4. Interactive neon accent switcher
+            const palettes = [
+                { cyan: '#00f3ff', magenta: '#ff0055' },
+                { cyan: '#00ff9d', magenta: '#b5179e' },
+                { cyan: '#38bdf8', magenta: '#f97316' }
+            ];
+            let paletteIndex = 0;
+
+            document.getElementById('shift-btn')?.addEventListener('click', () => {
+                paletteIndex = (paletteIndex + 1) % palettes.length;
+                const next = palettes[paletteIndex];
+                document.documentElement.style.setProperty('--neon-cyan', next.cyan);
+                document.documentElement.style.setProperty('--neon-magenta', next.magenta);
+            });
+
+            document.getElementById('pulse-btn')?.addEventListener('click', (e) => {
+                const btn = e.currentTarget;
+                btn.style.transform = 'scale(1.06)';
+                setTimeout(() => {
+                    btn.style.transform = '';
+                }, 180);
+            });
+        })();
+    </script>
+</body>
+</html>
